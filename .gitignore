@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build / deploy caches
+.vercel/
+.next/
+
+# Logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# Large regenerable datasets (rebuild: node scripts/generate-100k-india.js && node scripts/build-india.js && node scripts/build-global.js)
+data/bharat.json
+data/global.json

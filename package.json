@@ -1,0 +1,1 @@
+{"name":"bharat-b2b-hub","version":"1.0.0","description":"Bharat B2B Hub — Alibaba-style India-only B2B marketplace of real manufacturers, wholesalers & suppliers (OpenStreetMap) with free on-device AI.","main":"server.js","scripts":{"start":"node server.js","build":"node scripts/build-india.js"},"dependencies":{"express":"^4.19.2","playwright":"^1.61.1"}}

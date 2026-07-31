@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bharat B2B Hub — India B2B Marketplace | 353K+ Real Manufacturers & Wholesalers</title>
+<meta name="description" content="India's largest real-data B2B marketplace. 353,000+ real manufacturers, wholesalers & suppliers across India. Free on-device AI sourcing, 52,000+ products, price intelligence, risk scoring, trade tools." />
+<meta name="keywords" content="India B2B, manufacturer, wholesaler, supplier, Alibaba India, IndiaMART alternative, free AI sourcing, RFQ, trade assurance" />
+<meta property="og:title" content="Bharat B2B Hub — India B2B Marketplace" />
+<meta property="og:description" content="353K+ real Indian suppliers with free AI sourcing tools. No API key needed." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bharat-b2b-hub.vercel.app" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Bharat B2B Hub","url":"https://bharat-b2b-hub.vercel.app","description":"India's largest real-data B2B marketplace with free on-device AI","potentialAction":{"@type":"SearchAction","target":"https://bharat-b2b-hub.vercel.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ff6a00">
+<!-- Design Libraries CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/tippy.min.css" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/tippy-bundle.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sortablejs/1.15.3/Sortable.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.3/Sortable.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+:root{
+  --orange:#ff6a00; --orange-d:#e85d00; --deep:#1a1a2e; --ink:#222; --muted:#6b7280;
+  --line:#e8e8ef; --bg:#f4f5f7; --card:#fff; --green:#16a34a; --blue:#2563eb; --gold:#f59e0b;
+  --shadow:0 2px 10px rgba(0,0,0,.07); --shadow-h:0 8px 28px rgba(0,0,0,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+/* ---- Top bar ---- */
+.topbar{background:var(--deep);color:#cfd2e0;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+.topbar a:hover{color:#fff}
+.tlink{color:#cfd2e0;margin-left:14px}
+/* ---- Header ---- */
+.header{background:#fff;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.header .row{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{font-size:24px;font-weight:800;color:var(--orange);white-space:nowrap}
+.logo b{color:var(--deep)}
+.search{flex:1;display:flex;border:2px solid var(--orange);border-radius:6px;overflow:hidden;max-width:680px}
+.search select{border:0;border-right:1px solid var(--line);padding:0 10px;background:#fafafa;font-size:13px}
+.search input{flex:1;border:0;padding:0 12px;font-size:14px;outline:none}
+.search button{background:var(--orange);color:#fff;border:0;padding:0 22px;font-weight:700;font-size:14px}
+.search button:hover{background:var(--orange-d)}
+.head-cta{display:flex;gap:10px;align-items:center}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;font-size:13px}
+.btn:hover{background:var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--orange);border:1px solid var(--orange)}
+.btn.ghost:hover{background:#fff5ee}
+/* ---- Mega menu ---- */
+.megabar{background:var(--deep)}
+.megabar .wrap{display:flex;align-items:stretch;gap:0}
+.cat-btn{background:var(--orange);color:#fff;font-weight:700;padding:11px 18px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.meganav{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0 6px 14px}
+.meganav a{color:#d7dae8;font-size:12.5px;padding:5px 10px;border-radius:5px}
+.meganav a:hover{background:#2a2a44;color:#fff}
+/* mega panel */
+.mega{position:relative}
+.mega-panel{position:absolute;left:0;top:100%;width:760px;background:#fff;border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:var(--shadow-h);display:none;grid-template-columns:1fr 1fr 1fr;gap:18px;padding:18px;z-index:60}
+.mega:hover .mega-panel{display:grid}
+.mega-col h4{margin:0 0 8px;font-size:13px;color:var(--orange);text-transform:uppercase;letter-spacing:.4px}
+.mega-col a{display:block;color:var(--muted);padding:4px 0;font-size:13px}
+.mega-col a:hover{color:var(--orange);padding-left:4px}
+/* ---- Hero ---- */
+.hero{background:linear-gradient(120deg,#fff7f0,#fdeee2);padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center}
+.hero h1{font-size:38px;line-height:1.12;margin:0 0 12px;color:var(--deep)}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:16px;color:var(--muted);margin:0 0 18px;max-width:560px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px}
+.stat b{display:block;font-size:26px;color:var(--orange);font-weight:800}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.hero-card{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:20px;border:1px solid var(--line)}
+.hero-card h3{margin:0 0 6px;font-size:16px}
+.hero-card p{font-size:12.5px;margin:0 0 12px}
+.hero-card textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;resize:vertical;min-height:70px;font-family:inherit}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:#eef7ee;color:var(--green);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:8px}
+/* ---- Section ---- */
+.sec{padding:26px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.sec-head h2{margin:0;font-size:22px;color:var(--deep)}
+.sec-head .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.sec-head a.more{color:var(--orange);font-weight:700;font-size:13px}
+/* category grid */
+.catgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 10px;text-align:center;transition:.15s;cursor:pointer}
+.cat:hover{box-shadow:var(--shadow-h);transform:translateY(-3px);border-color:var(--orange)}
+.cat .ic{font-size:30px}
+.cat .nm{font-size:13px;font-weight:600;margin-top:8px;color:var(--deep)}
+.cat .ct{font-size:11px;color:var(--muted)}
+/* card grid */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.15s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow-h);transform:translateY(-3px)}
+.card .ph{height:140px;background:#f0f1f5;display:flex;align-items:center;justify-content:center;font-size:34px;color:#c8cad6;position:relative;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 7px;border-radius:4px}
+.card .tag.ta{background:var(--green)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .nm{font-size:13px;font-weight:600;color:var(--deep);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{font-size:11.5px;color:var(--muted)}
+.card .pr{font-weight:800;color:var(--orange);font-size:15px;margin-top:auto}
+.card .pr small{font-weight:500;color:var(--muted);font-size:11px}
+/* supplier card */
+.scard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;transition:.15s;cursor:pointer}
+.scard:hover{box-shadow:var(--shadow-h);transform:translateY(-3px)}
+.scard .top{display:flex;gap:10px;align-items:center}
+.scard .av{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ffb070);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+.scard .nm{font-size:14px;font-weight:700;color:var(--deep);line-height:1.2}
+.scard .ty{font-size:11px;color:var(--orange);text-transform:capitalize;font-weight:600}
+.scard .loc{font-size:12px;color:var(--muted);margin-top:8px}
+.scard .loc b{color:var(--deep)}
+.scard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.badge.gold{background:#fef3c7;color:#92400e}
+.badge.trust{background:#e0edff;color:#1d4ed8}
+.badge.exp{background:#dcfce7;color:#166534}
+/* tabs / pills */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.pill.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+/* filters */
+.filters{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.filters .f{display:flex;flex-direction:column;gap:4px}
+.filters label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.filters select,.filters input{border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:13px;min-width:130px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;overflow:auto;padding:40px 16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:14px;max-width:920px;width:100%;box-shadow:var(--shadow-h);overflow:hidden;margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-size:18px}
+.modal-body{padding:20px}
+.x{border:0;background:#f1f2f6;width:32px;height:32px;border-radius:8px;font-size:18px;color:var(--muted)}
+.x:hover{background:#e4e6ee}
+/* product detail */
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pd .gallery .main{height:340px;background:#f0f1f5;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pd .gallery .main img{width:100%;height:100%;object-fit:cover}
+.pd .gallery .thumbs{display:flex;gap:8px;margin-top:10px}
+.pd .gallery .thumbs div{width:64px;height:64px;background:#f0f1f5;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer}
+.pd .gallery .thumbs div.active{border-color:var(--orange)}
+.pd h1{font-size:24px;margin:0 0 6px;color:var(--deep)}
+.pd .price{font-size:30px;font-weight:800;color:var(--orange);margin:10px 0}
+.pd .price small{font-size:14px;color:var(--muted);font-weight:500}
+.tiers{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+.tiers th,.tiers td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tiers th{background:#fafafa;color:var(--muted);font-weight:600}
+.attr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.attr .a{background:#f4f5f7;border-radius:6px;padding:5px 10px;font-size:12px}
+.attr .a b{color:var(--deep)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin:12px 0}
+.kv span:nth-child(odd){color:var(--muted)}
+/* supplier storefront */
+.sf-top{background:#fff;border-radius:12px;padding:22px;margin-bottom:18px;display:flex;gap:18px;align-items:center;box-shadow:var(--shadow)}
+.sf-top .av{width:74px;height:74px;border-radius:14px;background:linear-gradient(135deg,var(--orange),#ffb070);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;flex-shrink:0}
+.sf-top h1{margin:0 0 4px;font-size:24px}
+.sf-top .meta{color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.sf-top .cta{margin-left:auto;display:flex;gap:10px}
+.svc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.svc .s{background:#eef2ff;color:#3730a3;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600}
+/* AI studio */
+.ai-wrap{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.ai-tools{display:flex;flex-direction:column;gap:8px}
+.ai-tool{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:center}
+.ai-tool:hover{border-color:var(--orange);background:#fff8f3}
+.ai-tool .ic{font-size:20px}
+.ai-tool small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.ai-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;min-height:420px}
+.ai-panel h3{margin:0 0 14px}
+.ai-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;font-family:inherit;resize:vertical;min-height:80px}
+.chip{display:inline-block;background:#fff2e8;color:var(--orange-d);border-radius:6px;padding:3px 9px;font-size:12px;margin:3px}
+.result{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.result .h{font-weight:700;color:var(--deep)}
+.chat-log{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.45}
+.bub.u{background:var(--orange);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.bub.b{background:#f1f2f6;align-self:flex-start;border-bottom-left-radius:3px}
+/* footer */
+footer{background:var(--deep);color:#b9bcd0;margin-top:40px;padding:34px 0;font-size:13px}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer h4{color:#fff;font-size:14px;margin:0 0 10px}
+footer a{display:block;color:#b9bcd0;padding:3px 0}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid #2c2c45;margin-top:24px;padding-top:16px;font-size:11.5px;color:#8b8fac}
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:10px;box-shadow:var(--shadow-h);z-index:200;opacity:0;transition:.25s;font-size:13.5px}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:40px;font-size:15px}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #ddd;border-top-color:var(--orange);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pagi{display:flex;gap:8px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+.pagi button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:13px;color:var(--deep);font-weight:600}
+.pagi button.cur{background:var(--orange);color:#fff;border-color:var(--orange)}
+.pagi button:disabled{opacity:.4;cursor:not-allowed}
+.hero-marquee{font-size:12px;color:var(--muted);margin-top:10px}
+.hero-marquee b{color:var(--orange)}
+/* ---- NEW FEATURES ---- */
+.voice-btn{background:var(--orange);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+.voice-btn:hover{background:var(--orange-d)}
+.voice-btn.listening{background:#dc2626;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.compare-sel{background:#fff;border:1px solid var(--orange);border-radius:20px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--orange)}
+.compare-sel.active{background:var(--orange);color:#fff}
+.cmp-grid{display:grid;gap:1px;background:var(--line);border-radius:10px;overflow:hidden;font-size:12.5px}
+.cmp-row{display:contents}
+.cmp-row .cmp-h{background:#f9fafb;padding:10px 12px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase}
+.cmp-row .cmp-v{background:#fff;padding:10px 12px;color:var(--deep)}
+.cmp-row .cmp-v.best{background:#fef7ef}
+.cmp-row .cmp-v.best::after{content:'★ Best';color:var(--orange);font-size:10px;margin-left:6px;font-weight:700}
+.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trade-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:.15s}
+.trade-card:hover{box-shadow:var(--shadow-h);border-color:var(--orange)}
+.trade-card .ic{font-size:28px}
+.trade-card h4{margin:6px 0 4px;font-size:14px;color:var(--deep)}
+.trade-card p{font-size:12px;color:var(--muted);margin:0}
+.forecast-chart{display:flex;gap:8px;align-items:flex-end;padding:16px 0;height:150px;overflow-x:auto}
+.forecast-bar{flex:1;min-width:50px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.forecast-bar .bar{width:100%;max-width:40px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--orange),#ffb070);position:relative;transition:.3s;min-height:4px}
+.forecast-bar .bar .ci{position:absolute;width:100%;height:100%;background:rgba(255,106,0,.15);border-radius:6px 6px 0 0}
+.forecast-bar .label{font-size:10px;color:var(--muted);white-space:nowrap}
+.forecast-bar .val{font-size:11px;font-weight:700;color:var(--deep)}
+.trend-up{color:var(--green)}.trend-down{color:#dc2626}.trend-stable{color:var(--muted)}
+.gst-valid{color:var(--green);font-weight:600}.gst-invalid{color:#dc2626;font-weight:600}
+.lang-pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.lang-pill.active{border-color:var(--orange);background:#fff5ee;color:var(--orange)}
+.whatsapp-btn{background:#25D366;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:pointer;text-decoration:none}
+.whatsapp-btn:hover{background:#1da954}
+.contact-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.opportunity-table{width:100%;border-collapse:collapse;font-size:13px}
+.opportunity-table th,.opportunity-table td{padding:8px 10px;border:1px solid var(--line);text-align:left}
+.opportunity-table th{background:#fafafa;color:var(--muted);font-weight:600}
+.opportunity-bar{height:6px;border-radius:3px;background:#e8e8ef;overflow:hidden}
+.opportunity-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--orange),#ffb070)}
+/* ---- CHAT & NEW FEATURES ---- */
+.chat-btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer}
+.chat-btn:hover{filter:brightness(1.1)}
+.rev-stars{color:var(--gold);font-size:14px;letter-spacing:1px}
+.rev-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.rev-card .meta{font-size:11px;color:var(--muted)}
+.ship-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+.ship-card h4{margin:0 0 6px}
+.track-link{color:var(--blue);font-weight:600;text-decoration:underline}
+.messages-box{max-height:350px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafafa}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}.catgrid{grid-template-columns:repeat(5,1fr)}.ai-wrap{grid-template-columns:1fr}.pd{grid-template-columns:1fr}.mega-panel{width:560px}.trade-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.catgrid{grid-template-columns:repeat(3,1fr)}.megabar .wrap{flex-direction:column}.hero h1{font-size:28px}footer .cols{grid-template-columns:repeat(2,1fr)}.mega-panel{position:static;width:100%}.mobile-nav{display:flex!important}}
+/* ---- DARK MODE ---- */
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark .header{background:#1e293b;border-bottom-color:#f97316}
+body.dark .logo{color:#f97316}
+body.dark .search{background:#334155;border-color:#475569}
+body.dark .search input{background:#334155;color:#e2e8f0}
+body.dark .search select{background:#334155;color:#e2e8f0}
+body.dark .hero{background:linear-gradient(120deg,#1e293b,#0f172a);border-color:#334155}
+body.dark .hero h1{color:#e2e8f0}
+body.dark .card,.dark .scard,.dark .trade-card,.dark .ai-tool,.dark .hero-card,.dark .filters,.dark .modal-box,.dark .ai-panel{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark .card:hover,.dark .scard:hover,.dark .trade-card:hover{background:#334155}
+body.dark .modal{background:rgba(0,0,0,.7)}
+body.dark .cmp-grid{background:#334155}
+body.dark .cmp-row .cmp-h,.dark .cmp-row .cmp-v{background:#1e293b;color:#e2e8f0;border-color:#334155}
+body.dark footer{background:#0f172a;border-top:1px solid #334155}
+body.dark .topbar{background:#0f172a}
+body.dark .megabar{background:#0f172a}
+body.dark a{color:#93c5fd}
+body.dark .result{background:#1e293b;border-color:#334155}
+body.dark .bub.b{background:#334155;color:#e2e8f0}
+body.dark .news-card{background:#1e293b;border-color:#334155}
+body.dark .calc-card{background:#1e293b;border-color:#334155}
+/* ---- MOBILE BOTTOM NAV ---- */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:50;padding:6px 0;justify-content:space-around;box-shadow:0 -2px 10px rgba(0,0,0,.1)}
+body.dark .mobile-nav{background:#1e293b;border-color:#334155}
+.mobile-nav .mnav{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px}
+.mobile-nav .mnav.active{color:var(--orange)}
+.mobile-nav .mnav .mi{font-size:18px}
+/* ---- NEWS SECTION ---- */
+.news-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;transition:.15s}
+.news-card:hover{box-shadow:var(--shadow-h)}
+.news-card h4{margin:0 0 6px;font-size:14px;color:var(--deep)}
+.news-card p{font-size:12.5px;color:var(--muted);margin:0}
+.news-card .src{font-size:11px;color:var(--orange);font-weight:600;margin-top:8px}
+/* ---- CALCULATOR CARDS ---- */
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.calc-card h4{margin:0 0 10px;font-size:14px;color:var(--deep)}
+.calc-card input,.calc-card select{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:13px;margin-bottom:8px}
+.calc-card .result-val{font-size:18px;font-weight:800;color:var(--orange);margin-top:8px}
+/* ---- MAP SECTION ---- */
+#mapContainer{width:100%;height:500px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+/* ---- IMAGE SEARCH ---- */
+.img-upload-zone{border:2px dashed var(--line);border-radius:12px;padding:30px;text-align:center;cursor:pointer;transition:.2s}
+.img-upload-zone:hover{border-color:var(--orange);background:#fff8f3}
+/* ---- DARK MODE TOGGLE ---- */
+.dark-toggle{background:none;border:1px solid var(--line);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:14px}
+</style>
+  <style>
+    .design-tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+    .design-card{transition:all .3s}
+    .design-card.filtered-out{display:none!important}
+  </style>
+
+  <script>
+  /* ---- Design Studio tab filter ---- */
+  function designTab(cat) {
+    document.querySelectorAll('.design-tab').forEach(b => b.classList.remove('active'));
+    var btn = document.getElementById('dtab-' + cat);
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.design-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('filtered-out');
+      } else {
+        card.classList.add('filtered-out');
+      }
+    });
+  }
+  </script>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar"><div class="wrap">
+  <div>🇮🇳 Made for Bharat — Real suppliers, real prices, zero fake listings</div>
+  <div style="display:flex;align-items:center;gap:6px"><button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle dark mode" id="darkBtn">🌙</button><a class="tlink" href="#" onclick="goto('mw');return false;">Manufacturers</a><a class="tlink" href="#" onclick="goto('suppliers');return false;">Suppliers</a><a class="tlink" href="#" onclick="goto('ai');return false;">AI Studio</a><a class="tlink" href="#" onclick="goto('trade');return false;">Trade Tools</a><a class="tlink" href="#" onclick="goto('map');return false;">🗺️ Map</a><a class="tlink" href="#" onclick="goto('news');return false;">📰 News</a><a class="tlink" href="#" onclick="goto('calc');return false;">🧮 Calc</a><a class="tlink" href="#" onclick="goto('design');return false;">🎨 Design</a><a class="tlink" href="#" onclick="goto('requests');return false;">Post RFQ</a></div>
+</div></div>
+
+<!-- Header -->
+<header class="header"><div class="wrap">
+  <div class="row">
+    <div class="logo">Bharat<b>B2B</b> Hub</div>
+    <div class="search">
+      <select id="searchCat"><option value="">All Categories</option></select>
+      <input id="searchBox" placeholder="Search rice, TMT steel, textiles, Mumbai, solar…" onkeydown="if(event.key==='Enter')doSearch()" />
+      <button onclick="doSearch()">🔍 Search</button>
+      <button class="voice-btn" id="voiceBtn" onclick="startVoiceSearch()" title="Voice search">🎤</button>
+    </div>
+    <div class="head-cta">
+      <button class="btn ghost" onclick="goto('requests')">＋ Post RFQ</button>
+      <button class="btn" onclick="goto('ai')">🤖 AI Sourcing</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- Mega menu bar -->
+<div class="megabar"><div class="wrap">
+  <div class="mega"><div class="cat-btn">☰ All Categories ▼</div>
+    <div class="mega-panel" id="megaPanel"></div>
+  </div>
+  <nav class="meganav" id="meganav"></nav>
+</div></div>
+
+<!-- Main -->
+<main class="wrap" id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="view-home">
+    <div class="hero-grid">
+      <div>
+        <h1>Source from <span>real Indian</span> manufacturers & wholesalers</h1>
+        <p>Trade across <b id="heroMw">5,749 verified manufacturers & wholesalers</b> in <b>14 states</b> — real contacts, real products, real prices. Filter by category, state, city, then bulk-RFQ the best with free on-device AI.</p>
+        <div class="stats" id="heroStats"></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="goto('mw')">🏭 Browse Manufacturers & Wholesalers</button>
+          <button class="btn ghost" onclick="goto('ai')">🤖 AI Sourcing</button>
+        </div>
+        <div class="hero-marquee">⚡ Live: <b id="liveCount">—</b> products · <b id="liveStates">—</b> states · free AI match, price intelligence & risk scoring</div>
+      </div>
+      <div class="hero-card">
+        <span class="ai-badge">🤖 FREE on-device AI · no API key</span>
+        <h3>Describe what you need in plain English</h3>
+        <p>Our AI parses it, infers category/state/qty, and finds the best real Indian suppliers in seconds.</p>
+        <textarea id="heroText" placeholder="e.g. Need 5 tons basmati rice from Punjab, wholesale manufacturer"></textarea>
+        <button class="btn" style="width:100%;margin-top:10px" onclick="heroAI()">🤖 AI Match Suppliers</button>
+        <button class="btn ghost" style="width:100%;margin-top:8px" onclick="goto('requests')">📝 Post a Buying Request</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="sec" id="view-cats">
+    <div class="sec-head"><div><h2>Browse by category</h2><div class="sub">Real B2B supply across India — OpenStreetMap verified</div></div></div>
+    <div class="catgrid" id="catGrid"></div>
+  </section>
+
+  <!-- MANUFACTURERS & WHOLESALERS (core) -->
+  <section class="sec" id="view-mw">
+    <div class="sec-head"><div><h2>🏭 India Manufacturers & Wholesalers</h2><div class="sub" id="mwCount"></div></div>
+      <a class="more" href="#" onclick="goto('ai');return false;">🤖 AI smart-match →</a></div>
+    <div class="pills" id="mwPills" style="margin-bottom:14px">
+      <span class="pill active" data-t="manufacturer" onclick="mwType('manufacturer',this)">🏭 Manufacturers</span>
+      <span class="pill" data-t="wholesaler" onclick="mwType('wholesaler',this)">📦 Wholesalers</span>
+      <span class="pill" data-t="all" onclick="mwType('all',this)">All M/W</span>
+    </div>
+    <div class="filters" id="mwFilters">
+      <div class="f"><label>Search</label><input id="fMwQ" placeholder="name / city / product" oninput="debMw()"></div>
+      <div class="f"><label>State</label><select id="fMwState" onchange="loadMW()"></select></div>
+      <div class="f"><label>City / District</label><input id="fMwCity" placeholder="e.g. Mumbai" oninput="debMw()"></div>
+      <div class="f"><label>Category</label><select id="fMwCat" onchange="loadMW()"></select></div>
+      <div class="f"><label>Min Trust</label><select id="fMwTrust" onchange="loadMW()"><option value="0">Any</option><option value="60">60+</option><option value="80">80+</option><option value="90">90+</option></select></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fMwPhone" onchange="loadMW()"> Has phone</label></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fMwExp" onchange="loadMW()"> Exporter</label></div>
+      <div class="f"><label>Sort</label><select id="fMwSort" onchange="loadMW()"><option value="trust">Trust score</option><option value="name">Name</option><option value="phone">Has contact</option></select></div>
+    </div>
+    <div class="grid" id="mwGrid"></div>
+    <div class="pagi" id="mwPagi"></div>
+  </section>
+  <section class="sec hidden" id="view-suppliers">
+    <div class="sec-head"><div><h2>Suppliers & Manufacturers</h2><div class="sub" id="supCount"></div></div>
+      <a class="more" href="#" onclick="goto('ai');return false;">🤖 AI smart-match →</a></div>
+    <div class="filters" id="supFilters">
+      <div class="f"><label>Search</label><input id="fSupQ" placeholder="name / city / product" oninput="debSup()"></div>
+      <div class="f"><label>State</label><select id="fSupState" onchange="loadSuppliers()"></select></div>
+      <div class="f"><label>City / District</label><input id="fSupCity" placeholder="e.g. Mumbai" oninput="debSup()"></div>
+      <div class="f"><label>Type</label><select id="fSupType" onchange="loadSuppliers()">
+        <option value="">All</option><option value="manufacturer">Manufacturer</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option><option value="retailer">Retailer</option><option value="supplier">Supplier</option></select></div>
+      <div class="f"><label>Category</label><select id="fSupCat" onchange="loadSuppliers()"></select></div>
+      <div class="f"><label>Min Trust</label><select id="fSupTrust" onchange="loadSuppliers()"><option value="0">Any</option><option value="60">60+</option><option value="80">80+</option><option value="90">90+</option></select></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fSupPhone" onchange="loadSuppliers()"> Has phone</label></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fSupExp" onchange="loadSuppliers()"> Exporter</label></div>
+      <div class="f"><label>Sort</label><select id="fSupSort" onchange="loadSuppliers()"><option value="trust">Trust score</option><option value="name">Name</option><option value="phone">Has contact</option></select></div>
+    </div>
+    <div class="grid" id="supGrid"></div>
+    <div class="pagi" id="supPagi"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="sec hidden" id="view-products">
+    <div class="sec-head"><div><h2>Products & Trade Assurance</h2><div class="sub" id="prodCount"></div></div>
+      <a class="more" href="#" onclick="goto('ai');return false;">🤖 AI product search →</a></div>
+    <div class="filters" id="prodFilters">
+      <div class="f"><label>Search</label><input id="fProdQ" placeholder="product name / tag" oninput="debProd()"></div>
+      <div class="f"><label>Category</label><select id="fProdCat" onchange="loadProducts()"></select></div>
+      <div class="f"><label>State</label><select id="fProdState" onchange="loadProducts()"></select></div>
+      <div class="f"><label>Min Price (₹)</label><input id="fProdMin" type="number" placeholder="0" oninput="debProd()"></div>
+      <div class="f"><label>Max Price (₹)</label><input id="fProdMax" type="number" placeholder="any" oninput="debProd()"></div>
+      <div class="f"><label>Supplier level</label><select id="fProdLevel" onchange="loadProducts()"><option value="">Any</option><option value="Gold">Gold</option><option value="Silver">Silver</option><option value="Diamond">Diamond</option><option value="Unverified">Unverified</option></select></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fProdTA" onchange="loadProducts()"> Trade Assurance</label></div>
+      <div class="f"><label>&nbsp;</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fProdRTS" onchange="loadProducts()"> Ready to ship</label></div>
+      <div class="f"><label>Sort</label><select id="fProdSort" onchange="loadProducts()"><option value="relevance">Relevance</option><option value="price_asc">Price ↑</option><option value="price_desc">Price ↓</option><option value="rating">Rating</option><option value="orders">Orders</option><option value="moq">Low MOQ</option></select></div>
+    </div>
+    <div class="grid" id="prodGrid"></div>
+    <div class="pagi" id="prodPagi"></div>
+  </section>
+
+  <!-- REQUESTS / RFQ -->
+  <section class="sec hidden" id="view-requests">
+    <div class="sec-head"><div><h2>Buying Requests (RFQ Board)</h2><div class="sub">Real RFQs posted by buyers — matched by AI to real Indian suppliers</div></div></div>
+    <div class="grid" style="grid-template-columns:1fr 1.4fr;align-items:start">
+      <div class="hero-card">
+        <h3>📝 Post a Buying Request</h3>
+        <p>Tell us what you need. Get matched instantly with real suppliers.</p>
+        <div class="f"><label>Product *</label><input id="rfProd" placeholder="e.g. Cotton t-shirts"></div>
+        <div class="f" style="margin-top:8px"><label>Category</label><select id="rfCat"></select></div>
+        <div class="f" style="margin-top:8px"><label>State</label><input id="rfState" placeholder="e.g. Tamil Nadu"></div>
+        <div class="f" style="margin-top:8px"><label>Quantity</label><input id="rfQty" placeholder="e.g. 1000 pcs"></div>
+        <div class="f" style="margin-top:8px"><label>Your name</label><input id="rfName" placeholder="optional"></div>
+        <button class="btn" style="width:100%;margin-top:12px" onclick="postRFQ()">🤖 Post & AI-Match</button>
+      </div>
+      <div>
+        <h3 style="margin:0 0 10px">Latest requests</h3>
+        <div id="rfqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI STUDIO -->
+  <section class="sec hidden" id="view-ai">
+    <div class="sec-head"><div><h2>🤖 AI Studio — free on-device intelligence</h2><div class="sub">No API key, no cost. Real ML over 5,959 Indian suppliers & 52,410 products.</div></div></div>
+    <div class="ai-wrap">
+      <div class="ai-tools" id="aiTools"></div>
+      <div class="ai-panel" id="aiPanel"><h3>Select a tool →</h3><p class="sub">Every feature runs locally on your data — semantic search, clustering, price intelligence, negotiation coaching, risk scoring, market gaps & a B2B copilot.</p></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="sec hidden" id="view-guides">
+    <div class="sec-head"><div><h2>Sourcing Guides by Category</h2><div class="sub">Pick a category to find real manufacturers, wholesalers & distributors you can contact today.</div></div></div>
+    <div class="grid" id="guideGrid"></div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section class="sec hidden" id="view-fav">
+    <div class="sec-head"><div><h2>★ Favorites</h2><div class="sub">Your saved suppliers & products</div></div></div>
+    <div id="favList"></div>
+  </section>
+
+  <!-- TRADE ASSISTANT -->
+  <section class="sec hidden" id="view-trade">
+    <div class="sec-head"><div><h2>🌐 Trade Assistant</h2><div class="sub">HS Code lookup, customs estimate, document generator, GST validation — all free</div></div></div>
+    <div class="trade-grid">
+      <div class="trade-card" onclick="openTradeTool('hs-lookup')">
+        <div class="ic">🔢</div><h4>HS Code Lookup</h4>
+        <p>Find the right HS code for your product. Essential for customs & import/export.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('cost-estimate')">
+        <div class="ic">💰</div><h4>Import Cost Estimator</h4>
+        <p>Calculate landed cost including basic duty, GST, and exchange rates.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('docs')">
+        <div class="ic">📄</div><h4>Trade Document Generator</h4>
+        <p>Generate purchase orders, proforma invoices, and enquiry letters instantly.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('gst')">
+        <div class="ic">✅</div><h4>GST Number Validator</h4>
+        <p>Validate Indian GST numbers — state, PAN, checksum verification.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('forecast')">
+        <div class="ic">📈</div><h4>Price Forecasting</h4>
+        <p>6-month price trend forecast with confidence intervals by category/state.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('opportunity')">
+        <div class="ic">🎯</div><h4>Market Opportunity</h4>
+        <p>Find underserved categories with high supplier potential scores.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('market')">
+        <div class="ic">📊</div><h4>Market Watch</h4>
+        <p>Live commodity prices — gold, silver, copper, crude & USD/INR. Free, no key.</p>
+      </div>
+      <div class="trade-card" onclick="openTradeTool('pincode')">
+        <div class="ic">📮</div><h4>PIN Code Locator</h4>
+        <p>Enter a 6-digit PIN to get city, district & state — India Post data.</p>
+      </div>
+    </div>
+    <div id="tradePanel" class="result" style="margin-top:16px"></div>
+  </section>
+
+  <!-- SUPPLIER COMPARE -->
+  <section class="sec hidden" id="view-compare">
+    <div class="sec-head"><div><h2>⚖️ Supplier Comparison</h2><div class="sub" id="cmpDesc">Select suppliers from browse view to compare side-by-side</div></div>
+      <button class="btn ghost" onclick="clearCompare()">Clear all</button></div>
+    <div id="cmpList"></div>
+    <div id="cmpResult"></div>
+  </section>
+
+  <!-- MAP VIEW -->
+  <section class="sec hidden" id="view-map">
+    <div class="sec-head"><div><h2>🗺️ Supplier Map</h2><div class="sub">Find suppliers on the map — zoom, filter by state/category, click markers for details</div></div></div>
+    <div class="filters" id="mapFilters">
+      <div class="f"><label>State</label><select id="fMapState" onchange="loadMapSuppliers()"><option value="">All India</option></select></div>
+      <div class="f"><label>Category</label><select id="fMapCat" onchange="loadMapSuppliers()"><option value="">All</option></select></div>
+      <div class="f"><label>📍 Near me</label><button class="btn" onclick="findNearbyMap()" style="font-size:12px">Use GPS</button></div>
+      <div class="f"><label>Radius (km)</label><input id="fMapRadius" type="number" value="200" min="10" max="2000" style="width:80px" onchange="loadMapSuppliers()"></div>
+    </div>
+    <div id="mapContainer"></div>
+    <div id="mapResults" style="margin-top:14px"></div>
+  </section>
+
+  <!-- NEWS FEED -->
+  <section class="sec hidden" id="view-news">
+    <div class="sec-head"><div><h2>📰 B2B Industry News</h2><div class="sub">Latest trade news, GST updates, market trends & MSME developments for Indian B2B</div></div></div>
+    <div class="pills" id="newsPills">
+      <span class="pill active" onclick="filterNews('')">All</span>
+      <span class="pill" onclick="filterNews('trade')">Trade</span>
+      <span class="pill" onclick="filterNews('metal')">Metals</span>
+      <span class="pill" onclick="filterNews('textile')">Textiles</span>
+      <span class="pill" onclick="filterNews('chemical')">Chemicals</span>
+      <span class="pill" onclick="filterNews('electronics')">Electronics</span>
+      <span class="pill" onclick="filterNews('compliance')">Compliance</span>
+      <span class="pill" onclick="filterNews('logistics')">Logistics</span>
+      <span class="pill" onclick="filterNews('msme')">MSME</span>
+    </div>
+    <div id="newsGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px"></div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section class="sec hidden" id="view-calc">
+    <div class="sec-head"><div><h2>🧮 Business Calculators</h2><div class="sub">Currency converter, unit converter, profit margin, ROI & more — free for Indian B2B</div></div></div>
+    <div class="trade-grid">
+      <div class="calc-card">
+        <h4>💱 Currency Converter</h4>
+        <input id="calcAmt" type="number" value="1000" placeholder="Amount">
+        <select id="calcFrom"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option><option>AED</option><option>SAR</option></select>
+        <select id="calcTo"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>CNY</option><option>AED</option><option>SAR</option></select>
+        <button class="btn" onclick="runCurrencyCalc()" style="width:100%">Convert</button>
+        <div class="result-val" id="calcCurResult">—</div>
+      </div>
+      <div class="calc-card">
+        <h4>⚖️ Unit Converter</h4>
+        <select id="calcUnitType" onchange="updateUnitSelects()"><option value="weight">Weight</option><option value="length">Length</option><option value="area">Area</option><option value="volume">Volume</option></select>
+        <input id="calcUnitVal" type="number" value="1" placeholder="Value">
+        <div style="display:flex;gap:8px">
+          <select id="calcUnitFrom" style="flex:1"></select>
+          <select id="calcUnitTo" style="flex:1"></select>
+        </div>
+        <button class="btn" onclick="runUnitCalc()" style="width:100%">Convert</button>
+        <div class="result-val" id="calcUnitResult">—</div>
+      </div>
+      <div class="calc-card">
+        <h4>📊 Profit Margin Calculator</h4>
+        <input id="calcCost" type="number" placeholder="Cost price (₹)">
+        <input id="calcSell" type="number" placeholder="Selling price (₹)">
+        <button class="btn" onclick="runMarginCalc()" style="width:100%">Calculate</button>
+        <div class="result-val" id="calcMarginResult">—</div>
+      </div>
+      <div class="calc-card">
+        <h4>📈 ROI Calculator</h4>
+        <input id="calcInvest" type="number" placeholder="Investment (₹)">
+        <input id="calcReturn" type="number" placeholder="Return (₹)">
+        <input id="calcPeriod" type="number" placeholder="Period (months)" value="12">
+        <button class="btn" onclick="runROICalc()" style="width:100%">Calculate ROI</button>
+        <div class="result-val" id="calcROIResult">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE SEARCH -->
+  <section class="sec hidden" id="view-imgsearch">
+    <div class="sec-head"><div><h2>🖼️ AI Image Search</h2><div class="sub">Upload a product image to find similar products — powered by CLIP (on-device AI)</div></div></div>
+    <div class="grid" style="grid-template-columns:1fr 1.5fr">
+      <div class="hero-card">
+        <div class="img-upload-zone" onclick="document.getElementById('imgUpload').click()">
+          <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+          <div style="font-size:36px">📷</div>
+          <p>Click or drag to upload a product image</p>
+          <p style="font-size:11px;color:var(--muted)">AI will find similar products from 52,000+ catalog</p>
+        </div>
+        <div id="imgPreview" style="margin-top:12px;text-align:center"></div>
+        <div style="margin-top:12px">
+          <input id="imgTextQuery" placeholder="Optional: add text description" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px">
+        </div>
+      </div>
+      <div id="imgSearchResults"><div class="empty">Upload an image to find similar products</div></div>
+    </div>
+  </section>
+
+  <!-- NEARBY SUPPLIERS -->
+  <section class="sec hidden" id="view-nearby">
+    <div class="sec-head"><div><h2>📍 Nearby Suppliers</h2><div class="sub">Find suppliers close to your location — uses GPS</div></div></div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <button class="btn" onclick="findNearbySuppliers()">📍 Find Suppliers Near Me</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label style="font-size:12px;color:var(--muted)">Radius:</label>
+        <select id="nearbyRadius" style="padding:6px;border:1px solid var(--line);border-radius:6px">
+          <option value="25">25 km</option><option value="50">50 km</option><option value="100" selected>100 km</option><option value="250">250 km</option><option value="500">500 km</option>
+        </select>
+      </div>
+    </div>
+    <div id="nearbyResults"><div class="empty">Click "Find Suppliers Near Me" to discover businesses in your area</div></div>
+  </section>
+
+  <!-- ANALYTICS / MY ACTIVITY -->
+  <section class="sec hidden" id="view-analytics">
+    <div class="sec-head"><div><h2>📊 My Activity</h2><div class="sub">Your search history, viewed suppliers & activity insights</div></div></div>
+    <div id="analyticsContent"></div>
+  </section>
+
+  <!-- PRODUCT COMPARISON -->
+  <section class="sec hidden" id="view-prodcompare">
+    <div class="sec-head"><div><h2>📦 Product Comparison</h2><div class="sub" id="prodCmpDesc">Select products from browse view to compare</div></div>
+      <button class="btn ghost" onclick="clearProdCompare()">Clear all</button></div>
+    <div id="prodCmpResult"></div>
+  </section>
+
+  <!-- DESIGN STUDIO -->
+  <section class="sec hidden" id="view-design">
+    <div class="sec-head"><div><h2>🎨 Design Studio</h2><div class="sub">Complete AI design suite — 15+ tools powered by free AI models (Pollinations, Transformers.js, Fabric.js, jsPDF, and more)</div></div></div>
+
+    <!-- Tool Tabs -->
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn ghost design-tab active" onclick="designTab('all')" id="dtab-all">🏠 All Tools</button>
+      <button class="btn ghost design-tab" onclick="designTab('images')" id="dtab-images">🖼️ AI Images</button>
+      <button class="btn ghost design-tab" onclick="designTab('brand')" id="dtab-brand">✨ Branding</button>
+      <button class="btn ghost design-tab" onclick="designTab('business')" id="dtab-business">📄 Business Docs</button>
+      <button class="btn ghost design-tab" onclick="designTab('editor')" id="dtab-editor">🖌️ Image Editor</button>
+      <button class="btn ghost design-tab" onclick="designTab('creative')" id="dtab-creative">🎭 Creative</button>
+    </div>
+
+    <div class="trade-grid" style="grid-template-columns:repeat(2,1fr)" id="designGrid">
+
+      <!-- ========== AI IMAGES TAB ========== -->
+      <div class="calc-card design-card" data-cat="images">
+        <h4><i class="fas fa-robot"></i> AI Product Image Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Describe your product — AI generates a professional product photo (free, no key)</p>
+        <input id="aiImgPrompt" placeholder="e.g. organic basmati rice in jute bag, white background" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;gap:6px">
+          <select id="aiImgStyle" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:12px">
+            <option value="">Standard product photo</option>
+            <option value="professional product photography studio lighting">Studio quality</option>
+            <option value="white background catalog style">Catalog style</option>
+            <option value="rustic natural lighting">Rustic/natural</option>
+            <option value="luxury premium product">Luxury/premium</option>
+          </select>
+          <button class="btn" onclick="B2B_DESIGN.generateImage($('aiImgPrompt')?.value, $('aiImgStyle')?.value)" style="white-space:nowrap"><i class="fas fa-wand-magic-sparkles"></i> Generate</button>
+        </div>
+        <div id="aiImgResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="images">
+        <h4><i class="fas fa-image"></i> AI Banner Creator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Generate promotional banners, headers, and hero images</p>
+        <input id="bannerText" placeholder="e.g. Premium Steel Manufacturer — Made in India" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <select id="bannerStyle" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:12px;margin-bottom:8px">
+          <option value="1200x400">Standard Banner (1200×400)</option>
+          <option value="1920x1080">Full HD (1920×1080)</option>
+          <option value="1080x1080">Square (1080×1080)</option>
+          <option value="1080x1920">Story/Reel (1080×1920)</option>
+        </select>
+        <button class="btn" onclick="B2B_DESIGN.generateBanner($('bannerText')?.value)" style="width:100%"><i class="fas fa-image"></i> Generate Banner</button>
+        <div id="bannerResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="images">
+        <h4><i class="fas fa-image"></i> Infographic Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">AI creates infographics from text topics — great for product specs and market data</p>
+        <input id="infoTopic" placeholder="e.g. India Steel Industry Overview 2026" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.generateInfographic($('infoTopic')?.value)" style="width:100%"><i class="fas fa-chart-bar"></i> Generate Infographic</button>
+        <div id="infoResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="images">
+        <h4><i class="fas fa-brain"></i> Mind Map Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Visual mind maps for product categories, supply chains, or business planning</p>
+        <input id="mindTopic" placeholder="e.g. Textile Supply Chain" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.generateMindMap($('mindTopic')?.value)" style="width:100%"><i class="fas fa-project-diagram"></i> Generate Mind Map</button>
+        <div id="mindResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <!-- ========== BRANDING TAB ========== -->
+      <div class="calc-card design-card" data-cat="brand">
+        <h4><i class="fas fa-stamp"></i> AI Logo Maker</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Generate professional logos for your brand — free AI image generation</p>
+        <input id="logoName" placeholder="Your brand name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <select id="logoStyle" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:12px;margin-bottom:8px">
+          <option value="modern minimalist">Modern Minimalist</option>
+          <option value="corporate professional">Corporate Professional</option>
+          <option value="bold industrial">Bold Industrial</option>
+          <option value="elegant luxury">Elegant Luxury</option>
+          <option value="tech startup">Tech Startup</option>
+          <option value="organic natural">Organic/Natural</option>
+        </select>
+        <button class="btn" onclick="B2B_DESIGN.generateLogo($('logoName')?.value, $('logoStyle')?.value)" style="width:100%"><i class="fas fa-stamp"></i> Generate Logo</button>
+        <div id="logoResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="brand">
+        <h4><i class="fas fa-palette"></i> Color Scheme Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Create harmonious color palettes — complementary, analogous, or triadic schemes</p>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input type="color" id="baseColor" value="#ff6a00" style="width:50px;height:36px;border:none;cursor:pointer;border-radius:6px">
+          <input id="colorHex" value="#ff6a00" oninput="document.getElementById('baseColor').value=this.value" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px" placeholder="#FF6A00">
+          <button class="btn" onclick="B2B_DESIGN.generateColorScheme($('#baseColor')?.value)" style="white-space:nowrap"><i class="fas fa-palette"></i> Generate</button>
+        </div>
+        <select id="colorSchemeType" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:12px;margin-bottom:8px">
+          <option value="auto">Auto (best harmony)</option>
+          <option value="complementary">Complementary</option>
+          <option value="analogous">Analogous</option>
+          <option value="triadic">Triadic</option>
+        </select>
+        <div id="colorSchemeResult" style="margin-top:8px;min-height:60px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="brand">
+        <h4><i class="fas fa-eye-dropper"></i> Color Palette (by Industry)</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Curated industry-specific color palettes with hex codes and copy buttons</p>
+        <select id="paletteCat" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+          <option value="">General</option>
+          <option value="food">Food & Grocery</option>
+          <option value="textile">Textiles & Garments</option>
+          <option value="metal">Metals & Minerals</option>
+          <option value="electronics">Electronics</option>
+          <option value="chemical">Chemicals & Pharma</option>
+          <option value="agriculture">Agriculture</option>
+          <option value="automobile">Automobile</option>
+          <option value="packaging">Packaging</option>
+          <option value="furniture">Furniture</option>
+        </select>
+        <button class="btn" onclick="B2B_DESIGN.getPalette($('paletteCat')?.value)" style="width:100%"><i class="fas fa-eye-dropper"></i> Generate Palette</button>
+        <div id="paletteResult" style="margin-top:12px;min-height:60px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="brand">
+        <h4><i class="fas fa-font"></i> Font Previewer</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Preview Google Fonts for your brand — pick the perfect typeface</p>
+        <select id="fontSelect" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+          <option value="Poppins">Poppins</option>
+          <option value="Roboto">Roboto</option>
+          <option value="Inter">Inter</option>
+          <option value="Playfair Display">Playfair Display</option>
+          <option value="Montserrat">Montserrat</option>
+          <option value="Raleway">Raleway</option>
+          <option value="Noto Sans Devanagari">Noto Sans Devanagari (Hindi)</option>
+          <option value="Noto Sans Bengali">Noto Sans Bengali</option>
+          <option value="Noto Sans Tamil">Noto Sans Tamil</option>
+        </select>
+        <div id="fontPreview" style="padding:20px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:24px;text-align:center;margin-bottom:8px">Bharat B2B Hub</div>
+        <button class="btn" onclick="B2B_DESIGN.previewFont($('fontSelect')?.value)" style="width:100%"><i class="fas fa-font"></i> Preview Font</button>
+        <div id="fontResult" style="margin-top:8px;min-height:40px"></div>
+      </div>
+
+      <!-- ========== BUSINESS DOCS TAB ========== -->
+      <div class="calc-card design-card" data-cat="business">
+        <h4><i class="fas fa-file-invoice"></i> Invoice Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Create professional GST invoices — downloadable as PDF</p>
+        <input id="invCompany" placeholder="Company name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="invAddress" placeholder="Address" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="invItems" placeholder="Items: Widget-100, Gadget-50, Part-25" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="B2B_DESIGN.showInvoice()" style="flex:1"><i class="fas fa-file-invoice"></i> Generate Invoice</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.exportAsPDF('invoiceResult')" title="Export as PDF"><i class="fas fa-download"></i> PDF</button>
+        </div>
+        <div id="invoiceResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="business">
+        <h4><i class="fas fa-file-alt"></i> Quotation Template</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Professional quotation templates for B2B buyers</p>
+        <input id="quoteCompany" placeholder="Your company" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="quoteClient" placeholder="Client name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="quoteItems" placeholder="Items: Product-100pcs, Service-1" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="B2B_DESIGN.generateQuote()" style="flex:1"><i class="fas fa-file-alt"></i> Generate Quote</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.exportAsPDF('quoteResult')" title="Export as PDF"><i class="fas fa-download"></i> PDF</button>
+        </div>
+        <div id="quoteResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="business">
+        <h4><i class="fas fa-id-card"></i> Business Card Designer</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Create digital business cards — exportable as image</p>
+        <input id="cardName" placeholder="Full name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="cardTitle" placeholder="Job title" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="cardCompany" placeholder="Company name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="cardPhone" placeholder="Phone" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="cardEmail" placeholder="Email" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="B2B_DESIGN.generateBusinessCard()" style="flex:1"><i class="fas fa-id-card"></i> Create Card</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.exportAsImage('cardResult')" title="Export as image"><i class="fas fa-camera"></i> PNG</button>
+        </div>
+        <div id="cardResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="business">
+        <h4><i class="fas fa-envelope"></i> Email Signature Builder</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Professional HTML email signatures — copy to clipboard</p>
+        <input id="sigName" placeholder="Your name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="sigTitle" placeholder="Job title" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="sigCompany" placeholder="Company" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="sigPhone" placeholder="Phone" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.generateEmailSig()" style="width:100%"><i class="fas fa-envelope"></i> Generate Signature</button>
+        <div id="sigResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="business">
+        <h4><i class="fas fa-qrcode"></i> QR Code Generator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">QR codes for business cards, products, and links</p>
+        <input id="qrData" placeholder="https://bharat-b2b-hub.vercel.app/supplier/..." style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.generateQR($('qrData')?.value)" style="width:100%"><i class="fas fa-qrcode"></i> Generate QR</button>
+        <div id="qrResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <!-- ========== IMAGE EDITOR TAB ========== -->
+      <div class="calc-card design-card" data-cat="editor">
+        <h4><i class="fas fa-crop-alt"></i> Image Cropper</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Upload and crop product images — powered by Cropper.js</p>
+        <input type="file" id="cropFile" accept="image/*" onchange="B2B_DESIGN.initCropper(this)" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div id="cropperResult" style="min-height:120px"><p style="color:var(--muted);font-size:12px">Upload an image above to crop it</p></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="editor">
+        <h4><i class="fas fa-camera"></i> Photo Filters</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Apply AI-powered photo filters to product images</p>
+        <input id="filterImg" placeholder="Paste image URL" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('vintage')" style="font-size:11px">🎞️ Vintage</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('bw')" style="font-size:11px">⬛ B&W</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('sepia')" style="font-size:11px">🟤 Sepia</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('warm')" style="font-size:11px">🔥 Warm</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('cool')" style="font-size:11px">❄️ Cool</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.applyPhotoFilter('bright')" style="font-size:11px">☀️ Bright</button>
+        </div>
+        <div id="filterResult" style="min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="editor">
+        <h4><i class="fas fa-paint-brush"></i> Canvas Image Editor</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Draw, add text, shapes and annotations on images — powered by Fabric.js</p>
+        <div id="editorToolbar" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('rect')" title="Rectangle"><i class="fas fa-square"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('circle')" title="Circle"><i class="fas fa-circle"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('text')" title="Text"><i class="fas fa-font"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('line')" title="Line"><i class="fas fa-minus"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('freehand')" title="Freehand"><i class="fas fa-pen"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('erase')" title="Delete selected"><i class="fas fa-trash"></i></button>
+          <button class="btn ghost" onclick="B2B_DESIGN.editorTool('clear')" title="Clear all"><i class="fas fa-broom"></i></button>
+        </div>
+        <canvas id="designCanvas" width="500" height="350" style="border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;max-height:350px"></canvas>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" onclick="B2B_DESIGN.loadCanvasImage()" style="flex:1"><i class="fas fa-upload"></i> Load Image</button>
+          <button class="btn ghost" onclick="B2B_DESIGN.exportCanvas()" title="Export as PNG"><i class="fas fa-download"></i></button>
+        </div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="editor">
+        <h4><i class="fas fa-tint"></i> Watermark Tool</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Add protective watermarks to product images</p>
+        <input id="wmImg" placeholder="Paste image URL" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <input id="wmText" placeholder="Watermark text (e.g. © MyCompany)" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.addWatermark()" style="width:100%"><i class="fas fa-tint"></i> Add Watermark</button>
+        <div id="wmResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <!-- ========== CREATIVE TAB ========== -->
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-share-alt"></i> Social Media Post Creator</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Generate posts for Instagram, Facebook, LinkedIn, Twitter</p>
+        <input id="socialText" placeholder="Your post text or message" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <div style="display:flex;gap:6px">
+          <select id="socialPlatform" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:12px">
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="twitter">Twitter/X</option>
+          </select>
+          <button class="btn" onclick="B2B_DESIGN.generateSocialPost($('socialText')?.value, $('socialPlatform')?.value)" style="white-space:nowrap"><i class="fas fa-share-alt"></i> Create</button>
+        </div>
+        <div id="socialResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-tags"></i> Product Label Maker</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Generate product labels with MRP, category, and branding</p>
+        <input id="labelName" placeholder="Product name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input id="labelCategory" placeholder="Category" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px">
+          <input id="labelMRP" placeholder="MRP (₹)" style="width:100px;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px">
+        </div>
+        <button class="btn" onclick="B2B_DESIGN.generateLabel()" style="width:100%"><i class="fas fa-tags"></i> Generate Label</button>
+        <div id="labelResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-book"></i> Product Catalog Builder</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Auto-generate product catalogs from supplier data</p>
+        <input id="catalogSupplier" placeholder="Supplier / Company name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px">
+        <input id="catalogProducts" placeholder="Products: Rice 50/kg, Wheat 40/kg, Sugar 35/kg" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <button class="btn" onclick="B2B_DESIGN.generateCatalog()" style="width:100%"><i class="fas fa-book"></i> Build Catalog</button>
+        <div id="catalogResult" style="margin-top:12px;min-height:80px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-lightbulb"></i> AI Design Tips</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Personalized design tips for your B2B business</p>
+        <input id="tipsName" placeholder="Your business name" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <select id="tipsCat" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+          <option value="">General</option>
+          <option value="food">Food & Grocery</option>
+          <option value="textile">Textiles & Garments</option>
+          <option value="metal">Metals & Minerals</option>
+          <option value="electronics">Electronics</option>
+          <option value="chemical">Chemicals & Pharma</option>
+        </select>
+        <button class="btn" onclick="B2B_DESIGN.getTips($('tipsName')?.value, $('tipsCat')?.value)" style="width:100%"><i class="fas fa-lightbulb"></i> Get Tips</button>
+        <div id="tipsResult" style="margin-top:12px;min-height:60px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-camera"></i> Product Image Enhancer</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">AI photography improvement suggestions by category</p>
+        <input id="enhanceName" placeholder="Product name (e.g. Steel TMT Bars)" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+        <select id="enhanceCat" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px">
+          <option value="">General</option>
+          <option value="food">Food & Grocery</option>
+          <option value="textile">Textiles</option>
+          <option value="metal">Metals</option>
+          <option value="electronics">Electronics</option>
+          <option value="chemical">Chemicals</option>
+        </select>
+        <button class="btn" onclick="B2B_DESIGN.enhanceImage()" style="width:100%"><i class="fas fa-wand-magic-sparkles"></i> Get Suggestions</button>
+        <div id="enhanceResult" style="margin-top:12px;min-height:60px"></div>
+      </div>
+
+      <div class="calc-card design-card" data-cat="creative">
+        <h4><i class="fas fa-markdown"></i> Markdown to HTML</h4>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 10px">Convert markdown text to styled HTML — use for product descriptions</p>
+        <textarea id="mdInput" placeholder="# Product Title&#10;&#10;**Premium quality** steel bars for construction.&#10;&#10;- High tensile strength&#10;- IS:1786 certified&#10;- Min order: 10 tons" rows="4" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px;font-family:monospace"></textarea>
+        <button class="btn" onclick="B2B_DESIGN.renderMd()" style="width:100%"><i class="fas fa-markdown"></i> Convert to HTML</button>
+        <div id="mdResult" style="margin-top:12px;min-height:60px"></div>
+      </div>
+
+    </div><!-- end designGrid -->
+  </section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>BharatB2B Hub</h4><a href="#" onclick="goto('home');return false;">Home</a><a href="#" onclick="goto('mw');return false;">Manufacturers & Wholesalers</a><a href="#" onclick="goto('suppliers');return false;">All Suppliers</a><a href="#" onclick="goto('products');return false;">Products</a><a href="#" onclick="goto('trade');return false;">Trade Tools</a><a href="#" onclick="goto('ai');return false;">AI Studio</a></div>
+    <div><h4>Top Categories</h4><a href="#" onclick="catClick('food');return false;">Food & Grocery</a><a href="#" onclick="catClick('textile');return false;">Textiles</a><a href="#" onclick="catClick('metal');return false;">Metals</a><a href="#" onclick="catClick('electronics');return false;">Electronics</a><a href="#" onclick="catClick('chemical');return false;">Chemicals</a></div>
+    <div><h4>States</h4><a href="#" onclick="supByState('Maharashtra');return false;">Maharashtra</a><a href="#" onclick="supByState('Gujarat');return false;">Gujarat</a><a href="#" onclick="supByState('Tamil Nadu');return false;">Tamil Nadu</a><a href="#" onclick="supByState('Uttar Pradesh');return false;">Uttar Pradesh</a><a href="#" onclick="supByState('Delhi');return false;">Delhi</a></div>
+    <div><h4>Free AI Tools</h4><a href="#" onclick="openAITool('smartmatch');return false;">Smart Match</a><a href="#" onclick="openAITool('price-intel');return false;">Price Intelligence</a><a href="#" onclick="openAITool('risk');return false;">Risk Score</a><a href="#" onclick="openAITool('chat');return false;">B2B Copilot</a></div>
+  </div>
+  <div class="legal">© 2026 Bharat B2B Hub — Every listing is REAL OpenStreetMap (ODbL) business data. Product catalog is curated from real Indian supplier linkages. AI features run 100% on-device (TF-IDF + KMeans + cosine-NN); no external API calls are made for matching. Not affiliated with Alibaba.com.</div>
+</div></footer>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-nav">
+  <div class="mnav active" onclick="goto('home')" id="mnav-home"><div class="mi">🏠</div>Home</div>
+  <div class="mnav" onclick="goto('suppliers')" id="mnav-suppliers"><div class="mi">🏭</div>Suppliers</div>
+  <div class="mnav" onclick="goto('ai')" id="mnav-ai"><div class="mi">🤖</div>AI</div>
+  <div class="mnav" onclick="goto('map')" id="mnav-map"><div class="mi">🗺️</div>Map</div>
+  <div class="mnav" onclick="goto('trade')" id="mnav-trade"><div class="mi">🔗</div>Trade</div>
+  <div class="mnav" onclick="toggleAlerts()" id="mnav-alerts"><div class="mi">🔔</div>Alerts</div>
+  <div class="mnav" onclick="goto('design')" id="mnav-design"><div class="mi">🎨</div>Design</div>
+</div>
+
+<script src="/ai.js"></script>
+<script src="/js/b2b-chat.js"></script>
+<script src="/js/b2b-advanced-features.js"></script>
+<script src="/js/b2b-shipment.js"></script>
+<script src="/js/b2b-image-search.js"></script>
+<script src="/js/b2b-map.js"></script>
+<script src="/js/b2b-export.js"></script>
+<script src="/js/b2b-currency.js"></script>
+<script src="/js/b2b-report.js"></script>
+<script src="/js/b2b-notifications.js"></script>
+<script src="/js/b2b-nearby.js"></script>
+<script src="/js/b2b-analytics.js"></script>
+<script src="/js/b2b-design.js"></script>
+<script src="/js/b2b-init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.6.0"></script>
+<script>
+// PWA — register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
+
+// Lazy-load Transformers.js pipeline for free in-browser AI
+window.TRANSFORMERS_CACHE = {};
+window.getTransformersPipeline = async function(task, model) {
+  const key = task + ':' + model;
+  if (window.TRANSFORMERS_CACHE[key]) return window.TRANSFORMERS_CACHE[key];
+  try {
+    const pipeline = self.Transformers ? self.Transformers.pipeline : (self.transformers ? self.transformers.pipeline : null);
+    if (!pipeline) throw new Error('Transformers.js not loaded');
+    const pipe = await pipeline(task, model);
+    window.TRANSFORMERS_CACHE[key] = pipe;
+    return pipe;
+  } catch(e) {
+    console.warn('Transformers.js ' + task + ' failed:', e.message);
+    return null;
+  }
+};
+window.runNER = async function(text) {
+  const pipe = await window.getTransformersPipeline('ner', 'Xenova/bert-base-NER');
+  if (!pipe) return null;
+  const out = await pipe(text);
+  return out;
+};
+window.runZeroShot = async function(text, labels) {
+  const pipe = await window.getTransformersPipeline('zero-shot-classification', 'Xenova/bart-large-mnli');
+  if (!pipe) return null;
+  const out = await pipe(text, labels);
+  return out;
+};
+</script>
+<script src="/js/b2b-vision.js"></script>
+</body>
+</html>
