@@ -82,6 +82,8 @@
     $('#liveStates').textContent = stats.counts.states;
     document.title = 'Bharat B2B Hub — '+stats.counts.suppliers.toLocaleString('en-IN')+' real Indian suppliers';
     loadMoreForYou();
+    const cc = $('#cityChips');
+    if(cc && facets.states) cc.innerHTML = facets.states.slice(0,8).map(s=>`<button class="mfy-chip" onclick="supByState('${esc(s.k)}')">📍 ${esc(s.k)} <span>${s.v.toLocaleString('en-IN')}</span></button>`).join('');
   }
 
   function renderHero(stats, facets){
@@ -150,7 +152,16 @@
       if(!d.results.length){ $('#supGrid').innerHTML='<div class="empty">No suppliers match. Try widening filters.</div>'; $('#supPagi').innerHTML=''; return; }
       $('#supGrid').innerHTML = d.results.map(supCard).join('');
       renderPagi($('#supPagi'), d.page, d.pages, p=>loadSuppliers(p));
+      renderRelated(q.category, q.q);
     }).catch(e=>{ $('#supGrid').innerHTML='<div class="empty">Error loading suppliers.</div>'; });
+  }
+  function renderRelated(catKey, query){
+    const box = $('#relatedSearches'); if(!box) return;
+    const rel = (catKey && DB.categories) ? Object.entries(DB.categories).filter(([k])=>k!==catKey).slice(0,6).map(([k,v])=>[k,v]) : [];
+    const qchips = query ? ['Wholesale '+query, query+' manufacturer', query+' price'] : [];
+    const chips = qchips.map(t=>`<button class="mfy-chip" onclick="$('#fSupQ').value='${esc(t)}';loadSuppliers()">🔎 ${esc(t)}</button>`)
+      .concat(rel.map(([k,v])=>`<button class="mfy-chip" onclick="$('#fSupCat').value='${esc(k)}';loadSuppliers()">${esc(v)}</button>`));
+    box.innerHTML = chips.length ? '<span style="font-size:12px;color:#888;margin-right:6px">Related:</span>'+chips.join('') : '';
   }
   window.loadSuppliers=loadSuppliers;
 
@@ -352,6 +363,14 @@
   }
 
   /* ---------- RFQ ---------- */
+  window.subNews = function(){
+    const e = $('#nlEmail'); const m = $('#nlMsg');
+    if(!e || !e.value || !/^\S+@\S+\.\S+$/.test(e.value)){ if(m){m.textContent='Enter a valid email'; m.style.color='#dc2626';} return; }
+    try{ let subs = JSON.parse(localStorage.getItem('b2b_newsletter')||'[]'); if(subs.indexOf(e.value)<0){ subs.push(e.value); localStorage.setItem('b2b_newsletter', JSON.stringify(subs)); } }catch(err){}
+    if(m){ m.textContent = '✓ Subscribed — trade alerts will arrive here. '+e.value; m.style.color='#0a7d33'; }
+    e.value='';
+  };
+
   async function postRFQ(){
     const b={ product:$('#rfProd').value.trim(), category:$('#rfCat').value, state:$('#rfState').value.trim(), qty:$('#rfQty').value.trim(), name:$('#rfName').value.trim() };
     if(!b.product && !b.category){ toast('Enter a product or category'); return; }

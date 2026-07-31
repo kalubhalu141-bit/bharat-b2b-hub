@@ -400,6 +400,7 @@ body.dark .mobile-nav{background:#1e293b;border-color:#334155}
       </div>
     </div>
     <div class="mfy-wrap" id="mfyWrap"><div class="mfy-head">⭐ More for You — <b id="mfySub">trending now</b></div><div class="mfy-chips" id="mfyChips"></div></div>
+    <div class="mfy-wrap" id="cityWrap"><div class="mfy-head">📍 Find Suppliers from Top States</div><div class="mfy-chips" id="cityChips"></div></div>
   </section>
 
   <!-- CATEGORIES -->
@@ -431,7 +432,7 @@ body.dark .mobile-nav{background:#1e293b;border-color:#334155}
     <div class="pagi" id="mwPagi"></div>
   </section>
   <section class="sec hidden" id="view-suppliers">
-    <div class="sec-head"><div><h2>Suppliers & Manufacturers</h2><div class="sub" id="supCount"></div></div>
+    <div class="sec-head"><div><h2>Suppliers & Manufacturers</h2><div class="sub" id="supCount"></div></div><div class="mfy-chips" id="relatedSearches" style="margin:6px 0 0"></div></div>
       <a class="more" href="#" onclick="goto('ai');return false;">🤖 AI smart-match →</a></div>
     <div class="filters" id="supFilters">
       <div class="f"><label>Search</label><input id="fSupQ" placeholder="name / city / product" oninput="debSup()"></div>
@@ -1030,6 +1031,7 @@ body.dark .mobile-nav{background:#1e293b;border-color:#334155}
     <div><h4>Top Categories</h4><a href="#" onclick="catClick('food');return false;">Food & Grocery</a><a href="#" onclick="catClick('textile');return false;">Textiles</a><a href="#" onclick="catClick('metal');return false;">Metals</a><a href="#" onclick="catClick('electronics');return false;">Electronics</a><a href="#" onclick="catClick('chemical');return false;">Chemicals</a></div>
     <div><h4>States</h4><a href="#" onclick="supByState('Maharashtra');return false;">Maharashtra</a><a href="#" onclick="supByState('Gujarat');return false;">Gujarat</a><a href="#" onclick="supByState('Tamil Nadu');return false;">Tamil Nadu</a><a href="#" onclick="supByState('Uttar Pradesh');return false;">Uttar Pradesh</a><a href="#" onclick="supByState('Delhi');return false;">Delhi</a></div>
     <div><h4>Free AI Tools</h4><a href="#" onclick="openAITool('smartmatch');return false;">Smart Match</a><a href="#" onclick="openAITool('price-intel');return false;">Price Intelligence</a><a href="#" onclick="openAITool('risk');return false;">Risk Score</a><a href="#" onclick="openAITool('chat');return false;">B2B Copilot</a></div>
+    <div><h4>Stay updated</h4><div style="display:flex;gap:6px;flex-direction:column"><input id="nlEmail" placeholder="your@email.com" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:12px"><button class="btn" style="font-size:12px;padding:8px" onclick="subNews()">📬 Subscribe — Trade Alerts</button><span id="nlMsg" style="font-size:11px;color:#0a7d33"></span></div></div>
   </div>
   <div class="legal">© 2026 Bharat B2B Hub — Every listing is REAL OpenStreetMap (ODbL) business data. Product catalog is curated from real Indian supplier linkages. AI features run 100% on-device (TF-IDF + KMeans + cosine-NN); no external API calls are made for matching. Not affiliated with Alibaba.com.</div>
 </div></footer>
