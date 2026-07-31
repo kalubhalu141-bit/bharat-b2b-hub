@@ -14,3 +14,4 @@ node_modules/
 # Large regenerable datasets (rebuild: node scripts/generate-100k-india.js && node scripts/build-india.js && node scripts/build-global.js)
 data/bharat.json
 data/global.json
+test_write.txt
