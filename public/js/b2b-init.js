@@ -185,6 +185,25 @@
     $('#calcROIResult').innerHTML = 'ROI: <b>' + roi + '%</b> · Annualized: ' + annualized + '% · Profit: ₹' + new Intl.NumberFormat('en-IN').format(profit);
   };
 
+  window.runEMICalc = function() {
+    const P = parseFloat($('#calcLoan').value) || 0;
+    const r = (parseFloat($('#calcRate').value) || 0) / 1200;
+    const n = parseFloat($('#calcTenure').value) || 1;
+    if (!P || n < 1) { $('#calcEMIResult').textContent = 'Enter loan amount and tenure'; return; }
+    const emi = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
+    const total = emi * n;
+    const fmt = new Intl.NumberFormat('en-IN');
+    $('#calcEMIResult').innerHTML = 'EMI: <b>₹' + fmt.format(Math.round(emi)) + '</b>/mo · Total: ₹' + fmt.format(Math.round(total)) + ' · Interest: ₹' + fmt.format(Math.round(total - P));
+  };
+
+  window.runGSTCalc = function() {
+    const base = parseFloat($('#calcGstAmt').value) || 0;
+    const rate = parseFloat($('#calcGstRate').value) || 0;
+    const gst = base * rate / 100;
+    const fmt = new Intl.NumberFormat('en-IN');
+    $('#calcGSTResult').innerHTML = 'GST @' + rate + '%: <b>₹' + fmt.format(gst) + '</b> · Invoice total: ₹' + fmt.format(base + gst);
+  };
+
   /* ---------- IMAGE SEARCH ---------- */
   window.handleImageUpload = function(e) {
     const file = e.target.files[0];

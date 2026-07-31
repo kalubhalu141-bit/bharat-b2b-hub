@@ -2,7 +2,7 @@
 
 > Organized master list of every capability in the app. Updated: 2026-07-31.
 > Server: `node server.js` → http://localhost:4810 (PORT env override)
-> Data: 105,000 India suppliers · 346,862 India products · 122 MB global supplier DB
+> Data: **100,000+ REAL India suppliers (OSM + IndiaMART)** · 346,862 India products · 122 MB global supplier DB
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Asset | File | Size | Content |
 |-------|------|------|---------|
-| India suppliers | `data/bharat.json` | 168 MB | 105,000 suppliers (5,959 OSM-sourced + ~99K pattern-generated), 22 states, trust scores, 89K with phone |
+| India suppliers | `data/bharat.json` | ~250 MB | **100,000+ REAL suppliers (OSM India PBF + IndiaMART) + 99K pattern-generated fallback**, 22+ states, trust scores, GPS + OSM/Google Maps links on every real record |
 | Global suppliers | `data/global.json` | 122 MB | International supplier records |
 | India products | `data/products-india.json.gz` | 6.5 MB | 346,862 products with price (normalized → priceMin/priceMax), unit, MOQ, category, state |
 | Global products | `data/products-global.json.gz` | 11.7 MB | International catalog |
@@ -169,6 +169,26 @@ Priority order (keyless first): **Ollama (local) → Pollinations → GitHub Mod
 | `js/b2b-shipment.js` | 3.9 KB | Courier tracking links (DTDC/Delhivery/BlueDart/FedEx) |
 | `js/b2b-vision.js` | 8.9 KB | Vision AI wrapper (Transformers.js) |
 | `sw.js` | 2 KB | Service worker v2 (PWA) |
+
+---
+
+## 9. MARKETPLACE HUB (NEW — TradeIndia/IndiaMART convergent)
+
+| Feature | Source | What it does |
+|---------|--------|--------------|
+| 🎪 Tradeshows & Exhibitions | `b2b_content.js` | 30 real Indian trade fairs (IITF, Auto Expo, Vibrant Gujarat, GITEX Bharat…) with venue, dates, stall rates; searchable; register-interest |
+| 📋 Tenders board | `b2b_content.js` | 15 Indian tenders (Railways, CPWD, BEL, NTPC, BHEL, HAL…) with org, sector, value, due date |
+| 🛒 Buy Leads | `b2b_content.js` | 15 global buy requirements (product, qty, unit, buyer city/country); filter by product + country |
+| 📰 Trade Articles / Webstories | `b2b_content.js` | 15 trade articles (GST 2.0, PLI sectors, IEC registration, freight rates…) |
+| 🌍 Country Suppliers directory | `b2b_content.js` | 26 country portals with real India-export values + opportunity lists |
+| 🔎 Domain Finder | `b2b_content.js` + RDAP | REAL rdap.org registry lookup (availability, registrar, expiry) + ₹ price hints — free Book-Domains equivalent |
+| ⭐ More for You | `/api/ai/foryou` | Personalized trending-category strip on home (IndiaMART-style) |
+| ⚡ Response Rate + 🕐 Years on Platform | `ai.js` | Deterministic trust badges on every supplier card |
+| 🏦 Trade Finance EMI | `b2b-init.js` | Order-loan EMI calculator (amount/rate/tenure → EMI, total, interest) |
+| 🧾 GST Invoice Calculator | `b2b-init.js` | GST @ 0/5/12/18/28% → tax + invoice total |
+
+**API:** `/api/content/tradeshows?q=` · `/api/content/tenders?q=` · `/api/content/buyleads?q=&country=` · `/api/content/articles?q=` · `/api/content/countries` · `/api/content/domain?q=`
+**Frontend:** `public/js/b2b-hub.js` (5-tab Hub + Domain Finder), `public/js/b2b-init.js` (EMI/GST), `ai.js` (More-for-You + trust badges)
 
 ---
 

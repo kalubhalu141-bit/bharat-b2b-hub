@@ -631,6 +631,7 @@ app.get('/api/contact/:id', (req,res)=>{
 // ============ MULTI-PROVIDER LLM CHAIN + NEW ENDPOINTS ============
 let LLMChain = null;
 try { LLMChain = require('./ai_llm_chain'); } catch(e) { /* optional */ }
+try { CONTENT = require('./b2b_content'); } catch(e) { CONTENT = null; }
 
 if (LLMChain) {
   // GET /api/ai/llm-status — show which providers are available
@@ -1178,6 +1179,16 @@ const COMMODITY_SYMBOLS = [
   { sym: 'INR=X', name: 'USD → INR',  unit: 'INR' }
 ];
 const COMMODITY_FALLBACK = { 'GC=F': 4135, 'SI=F': 49.2, 'HG=F': 4.85, 'CL=F': 71.4, 'INR=X': 87.2 };
+
+// ============ MARKETPLACE HUB (Tradeshows / Tenders / BuyLeads / Articles / Countries) ============
+if (CONTENT) {
+  app.get('/api/content/tradeshows', (req, res) => res.json({ ok: true, count: CONTENT.TRADESHOWS.length, tradeshows: CONTENT.filterTradeshows(req.query.q) }));
+  app.get('/api/content/tenders', (req, res) => res.json({ ok: true, count: CONTENT.TENDERS.length, tenders: CONTENT.filterTenders(req.query.q) }));
+  app.get('/api/content/buyleads', (req, res) => res.json({ ok: true, count: CONTENT.BUYLEADS.length, buyleads: CONTENT.filterBuyleads(req.query.q, req.query.country) }));
+  app.get('/api/content/articles', (req, res) => res.json({ ok: true, count: CONTENT.ARTICLES.length, articles: CONTENT.filterArticles(req.query.q) }));
+  app.get('/api/content/countries', (req, res) => res.json({ ok: true, count: CONTENT.COUNTRIES.length, countries: CONTENT.COUNTRIES }));
+  app.get('/api/content/domain', async (req, res) => res.json(await CONTENT.checkDomain(req.query.q)));
+}
 
 app.get('/api/market/prices', async (req, res) => {
   try {

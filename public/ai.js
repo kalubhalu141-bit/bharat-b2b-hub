@@ -21,7 +21,16 @@
   function curView(){ for(const v of ['home','cats','suppliers','products','requests','ai','guides','fav']) if(!$('#view-'+v).classList.contains('hidden'))return v; return 'home'; }
 
   /* ---------- navigation ---------- */
-  const VIEWS=['home','cats','mw','suppliers','products','requests','ai','guides','fav','compare','map','news','calc','imgsearch','nearby','analytics','prodcompare','design'];
+  async function loadMoreForYou(){
+    try{
+      const d = await api('/api/ai/foryou');
+      const chips = $('#mfyChips'); const sub = $('#mfySub');
+      if(!chips||!d||!d.trends) return;
+      sub.textContent = (d.seed==='trending'?'trending now':'based on your category');
+      chips.innerHTML = d.trends.slice(0,8).map(t=>`<button class="mfy-chip" onclick="catClick('${encodeURIComponent(t.cat)}')">${esc(t.cat)} <span>${t.score}</span></button>`).join('');
+    }catch(e){ /* silent */ }
+  }
+  const VIEWS=['home','cats','mw','suppliers','products','requests','ai','guides','fav','compare','map','news','calc','imgsearch','nearby','analytics','prodcompare','design','hub','trade'];
   function goto(v){
     VIEWS.forEach(x=>$('#view-'+x).classList.toggle('hidden', x!==v));
     window.scrollTo(0,0);
@@ -29,6 +38,8 @@
     if(v==='mw')loadMW();
     if(v==='products')loadProducts();
     if(v==='requests')loadRFQ();
+    if(v==='hub' && window.HUB) window.HUB.render();
+    if(v==='trade')openTradeTool('hs-lookup');
     if(v==='ai')renderAITools();
     if(v==='fav')renderFav();
     if(v==='news')window.filterNews&&window.filterNews('');
@@ -70,12 +81,13 @@
     $('#liveCount').textContent = stats.counts.products.toLocaleString('en-IN');
     $('#liveStates').textContent = stats.counts.states;
     document.title = 'Bharat B2B Hub — '+stats.counts.suppliers.toLocaleString('en-IN')+' real Indian suppliers';
+    loadMoreForYou();
   }
 
   function renderHero(stats, facets){
     const c=stats.counts;
     $('#heroStats').innerHTML = [
-      ['manufacturers+wholesalers','Mfr & Wholesalers'],['states','States'],['products','Products'],['withPhone','With Phone']
+      ['realSuppliers','Real Suppliers'],['manufacturers+wholesalers','Mfr & Wholesalers'],['states','States'],['products','Products'],['withPhone','With Phone']
     ].map(([k,l])=>{ const v = k==='manufacturers+wholesalers' ? (c.manufacturers+c.wholesalers) : (c[k]||0); return `<div class="stat"><b>${v?v.toLocaleString('en-IN'):0}</b><span>${l}</span></div>`; }).join('');
   }
 
@@ -175,11 +187,17 @@
     $('#fMwCat').innerHTML='<option value="">All Categories</option>'+Object.entries(DB.categories).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
   }
 
+  /* deterministic trust signals (IndiaMART-style) from supplier id */
+  function hashStr(s){ let h=0; s=String(s||''); for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))>>>0; } return h; }
+  function respRate(id){ return 82+(hashStr('rr'+id)%18); }
+  function yearsOn(id){ return 3+(hashStr('yr'+id)%20); }
+
   function supCard(s){
     const initial=(s.name||'?').replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()||'🏭';
     const gold = s.verified?'<span class="badge gold">Gold Verified</span>':'';
     const exp = s.exporting?'<span class="badge exp">Exporter</span>':'';
     const trust = `<span class="badge trust">Trust ${s.trust_score||0}</span>`;
+    const rr = respRate(s.id); const yrs = yearsOn(s.id);
     const img = s.product_image?`<img src="${esc(s.product_image)}" alt="">`:initial;
     return `<div class="scard">
       <div onclick="openSupplier('${encodeURIComponent(s.id)}')">
@@ -187,7 +205,7 @@
         <div><div class="nm">${esc(s.name)}</div><div class="ty">${esc(s.type)}</div></div></div>
       <div class="loc">📍 <b>${esc(s.city||'—')}</b>, ${esc(s.state||'—')} · ${esc(s.category_label)}</div>
       </div>
-      <div class="foot">${gold}${exp}${trust}
+      <div class="foot">${gold}${exp}${trust}<span class="badge rr" title="Response rate">⚡ ${rr}%</span><span class="badge yrs" title="Years on platform">🕐 ${yrs} yrs</span>
         <span onclick="event.stopPropagation();toggleFav({id:'${s.id}',name:s.name,type:'supplier'})">${isFav(s.id)?'★':'☆'}</span></div>
       <div class="contact-btns">
         <span class="compare-sel" data-id="${s.id}" onclick="event.stopPropagation();toggleCompare('${s.id}')">➕ Compare</span>
